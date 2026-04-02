@@ -1,5 +1,5 @@
 // Shared API Base URL
-const API_BASE = 'http://127.0.0.1:5000/api';
+const API_BASE = 'https://traffic-system-backend.onrender.com/api';
 
 // Helper function for API requests
 async function apiCall(endpoint, method = 'GET', body = null) {
