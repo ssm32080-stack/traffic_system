@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Operator Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Admin Login Overlay */
+        #loginOverlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .signal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .signal-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+        }
+
+        .signal-status {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+        
+        .signal-status.green { color: var(--accent-green); }
+        .signal-status.red { color: var(--accent-red); }
+
+        .signal-actions button {
+            margin-left: 5px;
+            padding: 8px 12px;
+            font-size: 0.9rem;
+        }
+
+        .signal-actions .btn-green { background: var(--accent-green); border: none; color: white; border-radius: 4px; cursor: pointer; }
+        .signal-actions .btn-red { background: var(--accent-red); border: none; color: white; border-radius: 4px; cursor: pointer; }
+
+        .emergency-list {
+            margin-top: 20px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .emergency-item {
+            padding: 12px;
+            background: rgba(239, 68, 68, 0.1);
+            border-left: 4px solid var(--accent-red);
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    
+    <nav class="navbar">
+        <div class="nav-brand">SmartCity</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="admin.html">Traffic Operator</a></li>
+            <li><a href="emergency.html">Emergency Responder</a></li>
+            <li><a href="citizen.html">Citizen</a></li>
+            <li><a href="#" id="logoutBtn" class="d-none" style="color: var(--accent-red)">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- Login Overlay -->
+    <div id="loginOverlay">
+        <div class="login-box glass-panel">
+            <h2 class="text-center mb-2">Operator Login</h2>
+            <p class="text-center mb-4" style="font-size: 0.9rem;">Default: admin / password</p>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username" class="form-control" required value="admin">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" class="form-control" required value="password">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%">Secure Login</button>
+                <div id="loginError" class="mt-2 text-center" style="color: var(--accent-red); display: none;"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <main class="container" id="dashboardContent" class="d-none">
+        
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
+            <h1>Central Traffic Control</h1>
+            <div>
+                <span style="display: inline-block; width: 10px; height: 10px; background: var(--accent-green); border-radius: 50%; margin-right: 5px;"></span>
+                Live Connection
+            </div>
+        </header>
+
+        <section class="dashboard-grid mb-4">
+            <div class="metric-card glass-panel">
+                <h3>Active Emergencies</h3>
+                <div class="metric-value value-alert" id="valEmergencies">0</div>
+                <p>Units responding currently</p>
+            </div>
+            <div class="metric-card glass-panel">
+                <h3>City Traffic Status</h3>
+                <div class="metric-value" id="valTrafficStatus">Moderate</div>
+                <p>Aggregated congestion level</p>
+            </div>
+            <div class="metric-card glass-panel">
+                <h3>Accidents (24h)</h3>
+                <div class="metric-value" id="valAccidents">0</div>
+                <p>Reported incidents today</p>
+            </div>
+        </section>
+
+        <!-- Dynamic Emergency Alerts -->
+        <section class="glass-panel mb-4">
+            <h2>Live Emergency Feed</h2>
+            <div id="emergencyList" class="emergency-list">
+                <p class="text-muted">No active emergencies.</p>
+            </div>
+        </section>
+
+        <!-- Signal Controls -->
+        <section class="glass-panel">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2>Junction Signal Override</h2>
+                <button id="btnEmergencyCorridor" class="btn btn-danger">Activate Emergency Corridor</button>
+            </div>
+            
+            <div class="signal-grid" id="signalGrid">
+                <!-- Populated via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

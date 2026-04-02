@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Traffic & Emergency Control System</title>
+    <!-- Modern font from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Hero Section specifics */
+        .hero {
+            padding: 100px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 70vh;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        /* Carousel Styles */
+        .carousel-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 40px auto;
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .carousel-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .carousel-title {
+            font-size: 1.8rem;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+
+        .carousel-text {
+            color: var(--text-muted);
+            max-width: 500px;
+        }
+
+        .carousel-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            background: var(--accent-cyan);
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <!-- Simple SVG Icon Placeholder -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+            SmartCity
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="admin.html">Traffic Operator</a></li>
+            <li><a href="emergency.html">Emergency Responder</a></li>
+            <li><a href="citizen.html">Citizen</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="hero">
+        <h1>Smart Traffic & Emergency Management System</h1>
+        <p>A next-generation urban mobility platform optimizing daily commutes and prioritizing life-saving emergency responses through real-time data and predictive machine learning.</p>
+        
+        <div class="container">
+            <!-- Feature Carousel -->
+            <div class="carousel-container glass-panel">
+                <div class="carousel-track" id="track">
+                    
+                    <div class="carousel-slide">
+                        <div class="carousel-icon">🚦</div>
+                        <h3 class="carousel-title">Traffic Operator Panel</h3>
+                        <p class="carousel-text">Monitor live junction traffic densities and control centralized signals to maximize urban flow.</p>
+                        <a href="admin.html" class="btn btn-primary mt-4">Go to Dashboard</a>
+                    </div>
+                    
+                    <div class="carousel-slide">
+                        <div class="carousel-icon">🚑</div>
+                        <h3 class="carousel-title">Emergency Responder</h3>
+                        <p class="carousel-text">Instantly request an "Emergency Corridor", turning priority lights green and saving critical seconds.</p>
+                        <a href="emergency.html" class="btn btn-danger mt-4">Dispatch Emergency</a>
+                    </div>
+                    
+                    <div class="carousel-slide">
+                        <div class="carousel-icon">🗺️</div>
+                        <h3 class="carousel-title">Citizen Navigator</h3>
+                        <p class="carousel-text">Leverage smart ML predictions to find the best route considering live traffic factors and avoid congested junctions.</p>
+                        <a href="citizen.html" class="btn btn-primary mt-4">Find optimal route</a>
+                    </div>
+
+                </div>
+                
+                <!-- Carousel dots -->
+                <div class="carousel-nav">
+                    <div class="dot active" data-index="0"></div>
+                    <div class="dot" data-index="1"></div>
+                    <div class="dot" data-index="2"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Simple Carousel Logic
+        const track = document.getElementById('track');
+        const dots = document.querySelectorAll('.dot');
+        let currentIndex = 0;
+
+        function updateCarousel(index) {
+            track.style.transform = `translateX(-${index * 100}%)`;
+            dots.forEach(dot => dot.classList.remove('active'));
+            dots[index].classList.add('active');
+            currentIndex = index;
+        }
+
+        dots.forEach((dot) => {
+            dot.addEventListener('click', (e) => {
+                const index = parseInt(e.target.getAttribute('data-index'));
+                updateCarousel(index);
+            });
+        });
+
+        // Auto slide every 5 seconds
+        setInterval(() => {
+            let nextIndex = (currentIndex + 1) % dots.length;
+            updateCarousel(nextIndex);
+        }, 5000);
+    </script>
+</body>
+</html>

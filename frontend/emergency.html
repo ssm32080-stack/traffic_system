@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Responder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    
+    <nav class="navbar">
+        <div class="nav-brand">SmartCity</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="admin.html">Traffic Operator</a></li>
+            <li><a href="emergency.html" class="active">Emergency Responder</a></li>
+            <li><a href="citizen.html">Citizen</a></li>
+        </ul>
+    </nav>
+
+    <main class="container" style="max-width: 600px; margin-top: 50px;">
+        <div class="glass-panel">
+            <h2 class="mb-4 text-center">Dispatch Emergency Response</h2>
+            <p class="text-center mb-4">Entering an emergency will automatically notify the Traffic Operations Center and can be configured to request an Emergency Signal Corridor.</p>
+            
+            <form id="emergencyForm">
+                <div class="form-group">
+                    <label>Emergency Location (Junction / Intersection)</label>
+                    <input type="text" id="location" class="form-control" required placeholder="e.g. Junction 2, Main St.">
+                </div>
+                
+                <div class="form-group">
+                    <label>Type of Responder Unit</label>
+                    <select id="type" class="form-control" required>
+                        <option value="Ambulance">Ambulance (Medical)</option>
+                        <option value="Fire Truck">Fire Department</option>
+                        <option value="Police">Police Unit</option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="margin-top: 30px;">
+                    <button type="submit" class="btn btn-danger" style="width: 100%; font-size: 1.1rem; padding: 16px;">
+                        🚨 Dispatch and Notify Dashboard
+                    </button>
+                </div>
+                
+                <div id="statusMessage" class="mt-4 text-center d-none" style="padding: 15px; border-radius: 8px; background: rgba(16, 185, 129, 0.2); border: 1px solid var(--accent-green); color: var(--accent-green);">
+                    Emergency request confirmed. Traffic operator has been notified.
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/emergency.js"></script>
+</body>
+</html>
